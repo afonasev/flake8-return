@@ -77,6 +77,16 @@ def test_superfluous_else_break(src):
 
 error_not_exists = (
     """
+    def later_break(items):
+        for item in items:
+            if item > 10:
+                print(item)
+            elif item < 0:
+                break
+            elif item > 0:
+                print("positive")
+    """,
+    """
     def bar1(x, y, z):
         for i in x:
             if i > y:

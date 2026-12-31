@@ -55,7 +55,7 @@ class ReturnVisitor(
         self.generic_visit(node)
 
     def _check_function(self, node: Function) -> None:
-        if self._check_superfluous_elif() or self._check_superfluous_else():
+        if self._check_superfluous_else():
             return
         if not self.returns or not node.body:
             return
