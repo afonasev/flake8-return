@@ -8,6 +8,17 @@ from . import ids
 
 superfluous_else = (
     """
+    def nested_in_else(first, second):
+        if first:
+            print(first)
+        else:
+            if second:
+                return False
+            else:
+                print(second)
+        return True
+    """,
+    """
     def foo1(x, y, z):
         if x:  # [no-else-return]
             a = 1
@@ -73,6 +84,26 @@ def test_superfluous_else_return(src):
 
 
 error_not_exists = (
+    """
+    def later_return(first, second, third):
+        if first:
+            print(first)
+        elif second:
+            return False
+        elif third:
+            print(third)
+        return True
+    """,
+    """
+    def return_before_else(first, second):
+        if first:
+            print(first)
+        elif second:
+            return False
+        else:
+            print(second)
+        return True
+    """,
     """
     def bar1(x, y, z):
         if x:
